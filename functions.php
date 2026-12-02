@@ -46,3 +46,40 @@ function taps_kadence_custom_fonts( $system_fonts ) {
 }
 add_filter( 'kadence_theme_add_custom_fonts', 'taps_kadence_custom_fonts' );
 add_filter( 'kadence_blocks_add_custom_fonts', 'taps_kadence_custom_fonts' );
+
+
+/**
+ * Load Magnific Popup (CDN) for the front page MLA gallery lightbox.
+ */
+add_action( 'wp_enqueue_scripts', function () {
+
+	// Only load where the gallery appears. Adjust the condition as needed.
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	wp_enqueue_script( 'magnific-popup',
+		'https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js',
+		array( 'jquery' ), '1.1.0', true );
+	wp_enqueue_style( 'magnific-popup',
+		'https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css',
+		array(), '1.1.0' );
+
+	wp_add_inline_script( 'magnific-popup', <<<'JS'
+jQuery(function ($) {
+	$('.gallery').has('a.front-car-lightbox').each(function () {
+		$(this).magnificPopup({
+			delegate: 'a.front-car-lightbox',
+			type: 'image',
+			gallery: { enabled: true },          // arrows + keyboard between the 8 cars
+			image: {
+				titleSrc: function (item) {      // reuse the MLA caption (description)
+					return item.el.closest('.gallery-item').find('.gallery-caption').html() || '';
+				}
+			}
+		});
+	});
+});
+JS
+	);
+}, 99 );
