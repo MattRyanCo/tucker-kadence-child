@@ -193,3 +193,22 @@ a[target="_blank"]::after {
   color: #ff8a8a;            /* brightened brand red; replacing #aa3437 */
 }
 /* END: Car post link */
+
+a.tucker-cars-gallery {
+	text-decoration: none;
+	color: #000000;
+	font-size: larger;
+}
+a.tucker-cars-gallery:hover {
+	color: #800000;
+}
+
+/* Adjust styling for show more content on Cars pages */
+.wp-block-kadence-show-more #kb-show-more-0-content {
+	color: #000000;
+}
+
+/* Hide caption on gallery images on individual car posts. */
+.single-car .gallery .gallery-caption {
+    display: none;
+/* END: Hide caption on gallery images on individual car posts. */

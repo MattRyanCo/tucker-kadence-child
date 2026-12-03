@@ -49,12 +49,13 @@ add_filter( 'kadence_blocks_add_custom_fonts', 'taps_kadence_custom_fonts' );
 
 
 /**
- * Load Magnific Popup (CDN) for the front page MLA gallery lightbox.
+ * Load Magnific Popup (CDN) for the MLA gallery lightboxes:
+ * a.front-car-lightbox on the front page, a.gallery-car-lightbox on car posts.
  */
 add_action( 'wp_enqueue_scripts', function () {
 
-	// Only load where the gallery appears. Adjust the condition as needed.
-	if ( ! is_front_page() ) {
+	// Only load where the galleries appear - front page and car gallery pages. .
+	if ( ! is_front_page() && ! is_singular( 'car' ) ) {
 		return;
 	}
 
@@ -67,11 +68,12 @@ add_action( 'wp_enqueue_scripts', function () {
 
 	wp_add_inline_script( 'magnific-popup', <<<'JS'
 jQuery(function ($) {
-	$('.gallery').has('a.front-car-lightbox').each(function () {
+	var links = 'a.front-car-lightbox, a.gallery-car-lightbox';
+	$('.gallery').has(links).each(function () {   // one lightbox group per gallery
 		$(this).magnificPopup({
-			delegate: 'a.front-car-lightbox',
+			delegate: links,
 			type: 'image',
-			gallery: { enabled: true },          // arrows + keyboard between the 8 cars
+			gallery: { enabled: true },          // arrows + keyboard between images in this gallery
 			image: {
 				titleSrc: function (item) {      // reuse the MLA caption (description)
 					return item.el.closest('.gallery-item').find('.gallery-caption').html() || '';
