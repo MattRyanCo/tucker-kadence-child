@@ -211,4 +211,5 @@ a.tucker-cars-gallery:hover {
 /* Hide caption on gallery images on individual car posts. */
 .single-car .gallery .gallery-caption {
     display: none;
+}
 /* END: Hide caption on gallery images on individual car posts. */
